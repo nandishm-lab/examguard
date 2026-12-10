@@ -1,0 +1,25 @@
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function ProtectedRoute({ children, allowedRoles }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="auth-wrapper">
+        <p style={{ color: '#94a3b8' }}>Verifying session...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    const fallback = user.role === 'admin' ? '/admin' : '/student';
+    return <Navigate to={fallback} replace />;
+  }
+
+  return children;
+}
