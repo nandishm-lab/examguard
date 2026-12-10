@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 
-const AI_API_URL = 'http://localhost:8000/analyze';
+const AI_BASE_URL = import.meta.env.VITE_AI_URL || 'http://localhost:8000';
+const AI_API_URL = `${AI_BASE_URL}/analyze`;
 const FRAME_INTERVAL_MS = 200; // 5 FPS max
 const PERSISTENCE_MS = 2000;   // Violation must persist 2 seconds to trigger alert
 
