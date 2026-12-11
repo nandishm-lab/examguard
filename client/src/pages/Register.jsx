@@ -108,7 +108,7 @@ export default function Register() {
                 type="password"
                 name="adminSecret"
                 required
-                placeholder="Enter secret code (Dev: EXAMGUARD2026)"
+                placeholder="Enter secret code (Dev: )"
                 value={formData.adminSecret}
                 onChange={handleChange}
               />
