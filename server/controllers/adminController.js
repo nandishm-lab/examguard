@@ -74,3 +74,48 @@ exports.deleteSubmission = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// @desc    Get all exams for the Admin dropdown
+// @route   GET /api/admin/exams
+exports.getAdminExams = async (req, res) => {
+  try {
+    const exams = await Exam.find().select('title durationMinutes questions isActive');
+    res.status(200).json({ exams });
+  } catch (error) {
+    res.status(500).json({ message: error.message || 'Failed to load exams' });
+  }
+};
+
+// @desc    Add a new question to an existing exam
+// @route   POST /api/admin/exams/:examId/questions
+exports.addQuestionToExam = async (req, res) => {
+  try {
+    const { questionText, type, options, correctOptionIndex, marks } = req.body;
+
+    if (!questionText || !questionText.trim()) {
+      return res.status(400).json({ message: 'Question text is required' });
+    }
+
+    const exam = await Exam.findById(req.params.examId);
+    if (!exam) {
+      return res.status(404).json({ message: 'Exam not found' });
+    }
+
+    const newQuestion = {
+      questionText: questionText.trim(),
+      type: type || 'mcq',
+      options: type === 'descriptive' ? [] : (options || []).map((o) => o.trim()),
+      correctOptionIndex: type === 'descriptive' ? null : Number(correctOptionIndex),
+      marks: Number(marks) || 1,
+    };
+
+    exam.questions.push(newQuestion);
+    await exam.save();
+
+    res.status(201).json({
+      message: 'Question added successfully',
+      totalQuestions: exam.questions.length,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message || 'Failed to add question' });
+  }

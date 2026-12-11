@@ -5,6 +5,8 @@ const {
   getAllSubmissions,
   getSubmissionViolations,
   deleteSubmission,
+  getAdminExams,
+  addQuestionToExam,
 } = require('../controllers/adminController');
 const { protect, authorizeRoles } = require('../middleware/authMiddleware');
 
@@ -14,5 +16,7 @@ router.get('/overview', getOverview);
 router.get('/submissions', getAllSubmissions);
 router.get('/submissions/:submissionId/violations', getSubmissionViolations);
 router.delete('/submissions/:submissionId', deleteSubmission);
+router.get('/exams', getAdminExams);
+router.post('/exams/:examId/questions', addQuestionToExam);
 
 module.exports = router;
